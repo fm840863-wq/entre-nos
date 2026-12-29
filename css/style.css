@@ -373,3 +373,197 @@ button:active {
     grid-template-columns: 1fr;
   }
 }
+
+/* REGISTRO EMOCIONAL */
+
+.emotion-form-card {
+  margin-top: 25px;
+  padding: 30px;
+}
+
+.emotion-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin: 25px 0;
+}
+
+.emotion-option {
+  min-height: 105px;
+  border: 1px solid #e6e9df;
+  border-radius: 16px;
+  background: #f8f7f0;
+  color: #405c49;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  transition: 0.2s;
+}
+
+.emotion-option span {
+  font-size: 29px;
+}
+
+.emotion-option small {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.emotion-option:hover {
+  background: #e8efe4;
+  border-color: #a8bea5;
+}
+
+.emotion-option.selected {
+  background: #dce8d9;
+  border: 2px solid #547c65;
+  color: #315c4b;
+  box-shadow: 0 4px 12px rgba(49, 92, 75, 0.10);
+}
+
+.reflection-label {
+  display: block;
+  color: #405c49;
+  font-size: 14px;
+  font-weight: bold;
+  margin: 25px 0 10px;
+}
+
+.emotion-note {
+  display: block;
+  width: 100%;
+  min-height: 115px;
+  resize: vertical;
+  padding: 16px;
+  border: 1px solid #e2e5dc;
+  border-radius: 15px;
+  background: #faf9f4;
+  color: #34483c;
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 1.6;
+  outline: none;
+}
+
+.emotion-note:focus {
+  border-color: #789477;
+  box-shadow: 0 0 0 3px rgba(120, 148, 119, 0.12);
+}
+
+.save-emotion-button {
+  width: 100%;
+  margin-top: 20px;
+  padding: 16px;
+  border: none;
+  border-radius: 30px;
+  background: #315c4b;
+  color: white;
+  font-size: 14px;
+  font-weight: bold;
+  transition: 0.2s;
+}
+
+.save-emotion-button:hover {
+  background: #254638;
+}
+
+.save-message {
+  margin-top: 13px;
+  font-size: 13px !important;
+  color: #547c65 !important;
+  text-align: center;
+}
+
+/* HISTÓRICO EMOCIONAL */
+
+.history-section {
+  margin-top: 40px;
+}
+
+.history-section h3 {
+  color: #315c4b;
+  font-size: 22px;
+  margin-bottom: 8px;
+}
+
+.history-card {
+  background: #fffefa;
+  border: 1px solid #e8e7de;
+  border-radius: 17px;
+  padding: 19px;
+  margin-top: 13px;
+}
+
+.history-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.history-emotion {
+  color: #315c4b;
+  font-weight: bold;
+  font-size: 15px;
+}
+
+.history-heading small {
+  color: #92998f;
+  font-size: 11px;
+}
+
+.history-card p {
+  margin-top: 10px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.empty-history {
+  text-align: center;
+  background: #fffefa;
+  border: 1px dashed #d9dfd3;
+  border-radius: 18px;
+  padding: 30px 18px;
+  margin-top: 18px;
+}
+
+.empty-history span {
+  font-size: 30px;
+}
+
+.empty-history p {
+  margin-top: 12px;
+  color: #547c65;
+  font-weight: bold;
+}
+
+.empty-history small {
+  display: block;
+  margin-top: 7px;
+  color: #92998f;
+  font-size: 12px;
+}
+
+@media (max-width: 600px) {
+  .emotion-form-card {
+    padding: 21px;
+  }
+
+  .emotion-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  .emotion-option {
+    min-height: 95px;
+  }
+
+  .history-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 5px;
+  }
+}
