@@ -7,72 +7,148 @@
 
 body {
   font-family: Arial, sans-serif;
-  background: #f7f5f2;
-  color: #252525;
+  background: #f6f3e9;
+  color: #34463c;
   min-height: 100vh;
 }
 
 #app {
   min-height: 100vh;
+  padding-bottom: 95px;
 }
 
 .header {
-  padding: 35px 24px;
-  text-align: center;
   background: #ffffff;
+  padding: 28px 22px;
+  border-bottom: 1px solid #e8e5db;
 }
 
-.header h1 {
-  font-size: 32px;
-  color: #5946a8;
-  margin-bottom: 8px;
+.brand {
+  font-size: 28px;
+  font-weight: bold;
+  color: #547c65;
+}
+
+.brand span {
+  color: #9aab83;
 }
 
 .header p {
-  color: #777;
-  font-size: 14px;
+  margin-top: 6px;
+  font-size: 13px;
+  color: #858b80;
 }
 
 .main-content {
-  padding: 35px 20px;
-  display: flex;
-  justify-content: center;
+  max-width: 650px;
+  margin: auto;
+  padding: 30px 20px;
 }
 
-.welcome {
-  width: 100%;
-  max-width: 420px;
-  padding: 35px 24px;
+.welcome h2,
+.main-content h2 {
+  font-size: 27px;
+  line-height: 1.3;
+  margin: 12px 0;
+  color: #34463c;
+}
+
+.main-content p {
+  color: #777f74;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.eyebrow {
+  color: #789477;
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+.feature-card {
   background: #ffffff;
-  border-radius: 20px;
-  text-align: center;
-  box-shadow: 0 8px 30px rgba(0,0,0,0.06);
+  border: 1px solid #eae8df;
+  border-radius: 18px;
+  padding: 24px;
+  margin-top: 20px;
+  box-shadow: 0 5px 20px rgba(50, 70, 55, 0.04);
 }
 
-.welcome h2 {
-  font-size: 24px;
+.feature-icon {
+  font-size: 30px;
   margin-bottom: 15px;
 }
 
-.welcome p {
-  color: #777;
-  line-height: 1.6;
-  margin-bottom: 25px;
+.feature-card h3 {
+  font-size: 19px;
+  margin-bottom: 8px;
+  color: #405c49;
+}
+
+.feature-card p {
+  margin-bottom: 18px;
 }
 
 button {
-  border: none;
-  background: #5946a8;
-  color: #ffffff;
-  padding: 15px 35px;
-  border-radius: 30px;
-  font-size: 16px;
-  font-weight: bold;
+  font-family: inherit;
   cursor: pointer;
 }
 
-button:active {
+.feature-card button {
+  border: none;
+  background: #63866d;
+  color: #ffffff;
+  padding: 13px 22px;
+  border-radius: 25px;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.feature-card button:active {
   transform: scale(0.97);
 }
 
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background: #ffffff;
+  border-top: 1px solid #e8e5db;
+  display: flex;
+  justify-content: space-around;
+  padding: 12px 5px;
+  padding-bottom: max(12px, env(safe-area-inset-bottom));
+  z-index: 10;
+}
 
+.nav-item {
+  background: transparent;
+  border: none;
+  color: #92978e;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  min-width: 55px;
+}
+
+.nav-item span {
+  font-size: 20px;
+}
+
+.nav-item small {
+  font-size: 10px;
+}
+
+.nav-item.active {
+  color: #547c65;
+  font-weight: bold;
+}
+
+@media (min-width: 700px) {
+  .header {
+    padding-left: max(22px, calc((100% - 650px) / 2));
+  }
+}
