@@ -1,8 +1,61 @@
 
 const app = document.getElementById("app");
 
-const sections = {
-  inicio: `
+const STORAGE_KEY = "entrenos_registros_emocionais";
+
+let selectedEmotion = "";
+
+const emotions = [
+  { name: "Feliz", icon: "😊" },
+  { name: "Tranquilo", icon: "😌" },
+  { name: "Animado", icon: "🤩" },
+  { name: "Ansioso", icon: "😟" },
+  { name: "Triste", icon: "😔" },
+  { name: "Cansado", icon: "😴" },
+  { name: "Sobrecarregado", icon: "😣" },
+  { name: "Confuso", icon: "😕" }
+];
+
+function getRecords() {
+  try {
+    return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+  } catch {
+    return [];
+  }
+}
+
+function saveRecords(records) {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+}
+
+const menu = [
+  { id: "inicio", icon: "⌂", label: "Início" },
+  { id: "conversar", icon: "💬", label: "Conversar" },
+  { id: "espaco", icon: "🌱", label: "Meu Espaço" },
+  { id: "apoio", icon: "🤝", label: "Apoio" },
+  { id: "perfil", icon: "👤", label: "Perfil" }
+];
+
+app.innerHTML = `
+  <header class="header">
+    <div class="brand">Entre<span>Nós</span></div>
+    <p>Um espaço de acolhimento e cuidado.</p>
+  </header>
+
+  <main class="main-content" id="mainContent"></main>
+
+  <nav class="bottom-nav">
+    ${menu.map(item => `
+      <button class="nav-item" data-section="${item.id}">
+        <span>${item.icon}</span>
+        <small>${item.label}</small>
+      </button>
+    `).join("")}
+  </nav>
+`;
+
+function homeScreen() {
+  return `
     <section class="dashboard">
       <div class="greeting">
         <span class="eyebrow">SEJA BEM-VINDO AO SEU ESPAÇO</span>
@@ -50,8 +103,101 @@ const sections = {
 
       <p class="closing-note">Este espaço é seu. Vá no seu tempo. 💚</p>
     </section>
-  `,
+  `;
+}
 
+function spaceScreen() {
+  const records = getRecords();
+
+  return `
+    <section>
+      <span class="eyebrow">SEU CANTINHO</span>
+      <h2>Meu Espaço</h2>
+      <p>Um lugar para perceber, registrar e acolher o que você está sentindo.</p>
+
+      <div class="feature-card emotion-form-card">
+        <div class="feature-icon">🌿</div>
+        <h3>Como você está se sentindo hoje?</h3>
+        <p>Não existe resposta certa ou errada. Escolha o que mais combina com seu momento.</p>
+
+        <div class="emotion-grid">
+          ${emotions.map(emotion => `
+            <button type="button"
+              class="emotion-option"
+              data-emotion="${emotion.name}">
+              <span>${emotion.icon}</span>
+              <small>${emotion.name}</small>
+            </button>
+          `).join("")}
+        </div>
+
+        <label class="reflection-label" for="emotionNote">
+          Quer contar um pouco mais? (opcional)
+        </label>
+
+        <textarea
+          id="emotionNote"
+          class="emotion-note"
+          rows="4"
+          maxlength="1000"
+          placeholder="Escreva o que está passando pela sua cabeça..."
+        ></textarea>
+
+        <button type="button" class="save-emotion-button" id="saveEmotion">
+          Salvar meu registro
+        </button>
+
+        <p id="saveMessage" class="save-message" aria-live="polite"></p>
+      </div>
+
+      <div class="history-section">
+        <span class="eyebrow">OLHANDO PARA TRÁS</span>
+        <h3>Meu histórico emocional</h3>
+        <p>Seus registros anteriores aparecem aqui.</p>
+
+        <div id="emotionHistory">
+          ${renderHistory(records)}
+        </div>
+      </div>
+    </section>
+  `;
+}
+
+function renderHistory(records) {
+  if (records.length === 0) {
+    return `
+      <div class="empty-history">
+        <span>📖</span>
+        <p>Seu histórico está vazio por enquanto.</p>
+        <small>Quando fizer seu primeiro registro, ele aparecerá aqui.</small>
+      </div>
+    `;
+  }
+
+  return [...records]
+    .sort((a, b) => new Date(b.date) - new Date(a.date))
+    .map(record => `
+      <article class="history-card">
+        <div class="history-heading">
+          <span class="history-emotion">${record.icon} ${record.emotion}</span>
+          <small>${record.dateLabel}</small>
+        </div>
+        ${record.note ? `<p>${escapeHTML(record.note)}</p>` : ""}
+      </article>
+    `).join("");
+}
+
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, character => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#039;"
+  })[character]);
+}
+
+const otherScreens = {
   conversar: `
     <section>
       <span class="eyebrow">UM ESPAÇO PARA CONVERSAR</span>
@@ -62,26 +208,6 @@ const sections = {
         <h3>Vamos conversar?</h3>
         <p>Você pode começar falando sobre como foi seu dia ou sobre qualquer coisa que esteja passando pela sua cabeça.</p>
         <button onclick="alert('A conversa com o Nino será desenvolvida em uma próxima etapa.')">Iniciar conversa</button>
-      </div>
-    </section>
-  `,
-
-  espaco: `
-    <section>
-      <span class="eyebrow">SEU CANTINHO</span>
-      <h2>Meu Espaço</h2>
-      <p>Um lugar para entender o que está acontecendo dentro de você.</p>
-      <div class="feature-card">
-        <div class="feature-icon">✍️</div>
-        <h3>Escrever</h3>
-        <p>Registre pensamentos, acontecimentos ou simplesmente desabafe.</p>
-        <button onclick="alert('O diário será desenvolvido em uma próxima etapa.')">Abrir meu diário</button>
-      </div>
-      <div class="feature-card">
-        <div class="feature-icon">🌿</div>
-        <h3>Como estou hoje?</h3>
-        <p>Faça uma pausa e reconheça como você está se sentindo.</p>
-        <button onclick="alert('O check-in emocional será desenvolvido em uma próxima etapa.')">Registrar meu momento</button>
       </div>
     </section>
   `,
@@ -108,7 +234,6 @@ const sections = {
         <div class="feature-icon">📝</div>
         <h3>O que gostaria de conversar?</h3>
         <p>Guarde dúvidas, acontecimentos e assuntos que não quer esquecer.</p>
-        <button onclick="alert('A preparação para terapia será desenvolvida em uma próxima etapa.')">Organizar meus assuntos</button>
       </div>
     </section>
   `,
@@ -127,34 +252,18 @@ const sections = {
   `
 };
 
-const menu = [
-  { id: "inicio", icon: "⌂", label: "Início" },
-  { id: "conversar", icon: "💬", label: "Conversar" },
-  { id: "espaco", icon: "🌱", label: "Meu Espaço" },
-  { id: "apoio", icon: "🤝", label: "Apoio" },
-  { id: "perfil", icon: "👤", label: "Perfil" }
-];
-
-app.innerHTML = `
-  <header class="header">
-    <div class="brand">Entre<span>Nós</span></div>
-    <p>Um espaço de acolhimento e cuidado.</p>
-  </header>
-
-  <main class="main-content" id="mainContent"></main>
-
-  <nav class="bottom-nav">
-    ${menu.map(item => `
-      <button class="nav-item" data-section="${item.id}">
-        <span>${item.icon}</span>
-        <small>${item.label}</small>
-      </button>
-    `).join("")}
-  </nav>
-`;
-
 function showSection(section) {
-  document.getElementById("mainContent").innerHTML = sections[section];
+  const main = document.getElementById("mainContent");
+
+  selectedEmotion = "";
+
+  if (section === "inicio") {
+    main.innerHTML = homeScreen();
+  } else if (section === "espaco") {
+    main.innerHTML = spaceScreen();
+  } else {
+    main.innerHTML = otherScreens[section] || homeScreen();
+  }
 
   document.querySelectorAll(".nav-item").forEach(button => {
     button.classList.toggle(
@@ -177,7 +286,73 @@ document.getElementById("mainContent").addEventListener("click", event => {
 
   if (card) {
     showSection(card.dataset.go);
+    return;
+  }
+
+  const emotionButton = event.target.closest("[data-emotion]");
+
+  if (emotionButton) {
+    selectedEmotion = emotionButton.dataset.emotion;
+
+    document.querySelectorAll(".emotion-option").forEach(button => {
+      button.classList.toggle(
+        "selected",
+        button.dataset.emotion === selectedEmotion
+      );
+    });
+  }
+
+  if (event.target.closest("#saveEmotion")) {
+    saveEmotionRecord();
   }
 });
 
+function saveEmotionRecord() {
+  const message = document.getElementById("saveMessage");
+
+  if (!selectedEmotion) {
+    message.textContent = "Escolha uma emoção antes de salvar.";
+    return;
+  }
+
+  const emotion = emotions.find(item => item.name === selectedEmotion);
+  const note = document.getElementById("emotionNote").value.trim();
+
+  const now = new Date();
+
+  const record = {
+    emotion: emotion.name,
+    icon: emotion.icon,
+    note,
+    date: now.toISOString(),
+    dateLabel: now.toLocaleDateString("pt-BR", {
+      day: "2-digit",
+      month: "long",
+      year: "numeric"
+    })
+  };
+
+  const records = getRecords();
+  records.push(record);
+
+  try {
+    saveRecords(records);
+
+    document.getElementById("emotionHistory").innerHTML =
+      renderHistory(records);
+
+    document.getElementById("emotionNote").value = "";
+    selectedEmotion = "";
+
+    document.querySelectorAll(".emotion-option").forEach(button => {
+      button.classList.remove("selected");
+    });
+
+    message.textContent = "Seu registro foi salvo com carinho. 💚";
+  } catch {
+    message.textContent = "Não foi possível salvar. Verifique o espaço disponível no navegador.";
+  }
+}
+
 showSection("inicio");
+
