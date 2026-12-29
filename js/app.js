@@ -106,8 +106,10 @@ function homeScreen() {
   `;
 }
 
+
 function spaceScreen() {
   const records = getRecords();
+  const diaryEntries = getDiaryEntries();
 
   return `
     <section>
@@ -150,12 +152,120 @@ function spaceScreen() {
         <p id="saveMessage" class="save-message" aria-live="polite"></p>
       </div>
 
+      <div class="feature-card diary-card">
+        <div class="feature-icon">✍️</div>
+        <h3>Meu Diário</h3>
+        <p>Às vezes, tudo o que precisamos é colocar os pensamentos para fora. Escreva livremente, sem julgamentos.</p>
+
+        <label class="reflection-label" for="diaryNote">
+          O que você gostaria de escrever hoje?
+        </label>
+
+        <textarea
+          id="diaryNote"
+          class="emotion-note"
+          rows="6"
+          maxlength="5000"
+          placeholder="Este espaço é seu. Pode começar por qualquer pensamento..."
+        ></textarea>
+
+        <button type="button" class="save-emotion-button" id="saveDiary">
+          Guardar no meu diário
+        </button>
+
+        <p id="diaryMessage" class="save-message" aria-live="polite"></p>
+      </div>
+
+      <div class="history-section">
+        <span class="eyebrow">SUAS PALAVRAS</span>
+        <h3>Meu Diário</h3>
+        <p>Seus textos guardados aparecem aqui.</p>
+        <div id="diaryHistory">
+const DIARY_KEY = "entrenos_diario";
+
+function getDiaryEntries() {
+  try {
+    return JSON.parse(localStorage.getItem(DIARY_KEY)) || [];
+  } catch {
+    return [];
+  }
+}
+
+function renderDiaryHistory(entries) {
+  if (entries.length === 0) {
+    return `
+      <div class="empty-history">
+        <span>📖</span>
+        <p>Seu diário ainda está vazio.</p>
+        <small>Seus textos aparecerão aqui quando você salvá-los.</small>
+      </div>
+    `;
+  }
+
+  return [...entries].reverse().map(entry => `
+    <article class="history-card">
+      <div class="history-heading">
+        <span class="history-emotion">✍️ Meu registro</span>
+        <small>${entry.dateLabel}</small>
+      </div>
+      <p>${escapeHTML(entry.text)}</p>
+    </article>
+  `).join("");
+}
+
+function saveDiaryEntry() {
+  const textarea = document.getElementById("diaryNote");
+  const message = document.getElementById("diaryMessage");
+  const text = textarea.value.trim();
+
+  if (!text) {
+    message.textContent = "Escreva alguma coisa antes de salvar.";
+    return;
+  }
+
+  const now = new Date();
+  const entries = getDiaryEntries();
+
+  entries.push({
+    text,
+    date: now.toISOString(),
+    dateLabel: now.toLocaleDateString("pt-BR", {
+      day: "2-digit",
+      month: "long",
+      year: "numeric"
+    })
+  });
+
+  try {
+    localStorage.setItem(DIARY_KEY, JSON.stringify(entries));
+
+    document.getElementById("diaryHistory").innerHTML =
+      renderDiaryHistory(entries);
+
+    textarea.value = "";
+    message.textContent = "Seu texto foi guardado com carinho. 💚";
+  } catch {
+    message.textContent = "Não foi possível guardar seu texto.";
+  }
+}
+
+        
+          ${renderDiaryHistory(diaryEntries)}
+        </div>
+      </div>
+
       <div class="history-section">
         <span class="eyebrow">OLHANDO PARA TRÁS</span>
         <h3>Meu histórico emocional</h3>
         <p>Seus registros anteriores aparecem aqui.</p>
-
         <div id="emotionHistory">
+          ${renderHistory(records)}
+        </div>
+      </div>
+    </section>
+  `;
+}
+
           ${renderHistory(records)}
         </div>
       </div>
@@ -305,6 +415,74 @@ document.getElementById("mainContent").addEventListener("click", event => {
   if (event.target.closest("#saveEmotion")) {
     saveEmotionRecord();
   }
+const DIARY_KEY = "entrenos_diario";
+
+function getDiaryEntries() {
+  try {
+    return JSON.parse(localStorage.getItem(DIARY_KEY)) || [];
+  } catch {
+    return [];
+  }
+}
+
+function renderDiaryHistory(entries) {
+  if (entries.length === 0) {
+    return `
+      <div class="empty-history">
+        <span>📖</span>
+        <p>Seu diário ainda está vazio.</p>
+        <small>Seus textos aparecerão aqui quando você salvá-los.</small>
+      </div>
+    `;
+  }
+
+  return [...entries].reverse().map(entry => `
+    <article class="history-card">
+      <div class="history-heading">
+        <span class="history-emotion">✍️ Meu registro</span>
+        <small>${entry.dateLabel}</small>
+      </div>
+      <p>${escapeHTML(entry.text)}</p>
+    </article>
+  `).join("");
+}
+
+function saveDiaryEntry() {
+  const textarea = document.getElementById("diaryNote");
+  const message = document.getElementById("diaryMessage");
+  const text = textarea.value.trim();
+
+  if (!text) {
+    message.textContent = "Escreva alguma coisa antes de salvar.";
+    return;
+  }
+
+  const now = new Date();
+  const entries = getDiaryEntries();
+
+  entries.push({
+    text,
+    date: now.toISOString(),
+    dateLabel: now.toLocaleDateString("pt-BR", {
+      day: "2-digit",
+      month: "long",
+      year: "numeric"
+    })
+  });
+
+  try {
+    localStorage.setItem(DIARY_KEY, JSON.stringify(entries));
+
+    document.getElementById("diaryHistory").innerHTML =
+      renderDiaryHistory(entries);
+
+    textarea.value = "";
+    message.textContent = "Seu texto foi guardado com carinho. 💚";
+  } catch {
+    message.textContent = "Não foi possível guardar seu texto.";
+  }
+}
+
 });
 
 function saveEmotionRecord() {
