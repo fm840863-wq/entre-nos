@@ -567,3 +567,14 @@ button:active {
     gap: 5px;
   }
 }
+.reflection-label {
+  display: block !important;
+  width: 100%;
+  clear: both;
+}
+
+.emotion-note {
+  display: block !important;
+  width: 100%;
+  clear: both;
+}
